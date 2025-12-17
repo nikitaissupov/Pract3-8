@@ -16,26 +16,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public void createUser(User user) {
-        Long count = 0l;
-        Long id = count + 1;
-        user.setId(id);
-        userRepository.createUser(user);
-    }
-
-    public User findUserById(Long id) {
-        return userRepository.getUserById(id);
-    }
-
-    public List<User> findAllUser() {
-        return userRepository.getAllUser();
-    }
-
-    public void updateUserById(Long id, User user) {
-        userRepository.updateUserById(id, user);
-    }
-
-    public void deleteUserById(Long id) {
-        userRepository.deleteUserById(id);
+    public List<User> findByNameAndEmail(String name, String email) {
+        return userRepository.findByNameAndEmail(name, email);
     }
 }
