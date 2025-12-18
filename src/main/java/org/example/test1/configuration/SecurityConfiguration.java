@@ -32,7 +32,6 @@ public class SecurityConfiguration {
         httpSecurity.cors(AbstractHttpConfigurer::disable);
         httpSecurity.formLogin(login -> login
                 .loginPage("/login/user")
-//                .defaultSuccessUrl("/home/auth/user")
                 .successHandler(((request, response, authentication) -> {
                     boolean isAdmin = authentication.getAuthorities()
                             .stream()
@@ -41,7 +40,10 @@ public class SecurityConfiguration {
                         response.sendRedirect("/swagger-ui/index.html");
                     else
                         response.sendRedirect("/home/auth/user");
-                }))
+                })).permitAll());
+        httpSecurity.logout(out -> out
+                .logoutUrl("/logout")
+                .logoutSuccessUrl("/login/user")
                 .permitAll());
         return httpSecurity.build();
     }
