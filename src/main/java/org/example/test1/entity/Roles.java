@@ -49,4 +49,12 @@ public class Roles {
     public void setUserSet(Set<User> userSet) {
         this.userSet = userSet;
     }
+
+    @Override
+    public String toString() {
+        return "Roles{" +
+                "name='" + name + '\'' +
+                ", id=" + id +
+                '}';
+    }
 }
