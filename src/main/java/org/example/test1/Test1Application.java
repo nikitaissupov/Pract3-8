@@ -13,24 +13,25 @@ public class Test1Application {
 
     public static void main(String[] args) {
         var context = SpringApplication.run(Test1Application.class, args);
-        var service = context.getBean(UserService.class);
-        User createUser = createUser(scanner);
-        service.createUser(createUser); // -> создание пользователя
 
-        service.findAllUser().forEach(System.out::println); // -> вывод всех пользователей
-
-        User updateUser = updateUser(scanner);
-        User findUser = service.findUserById(1l); // -> получение пользователя по id
-        service.updateUserById(findUser.getId(), updateUser); // -> получение пользователя по id
-        service.findAllUser().forEach(System.out::println); // -> вывод все пользователей
-
-        service.deleteUserById(findUser.getId()); // -> удаление всех пользователей
-
-        if (service.findAllUser().isEmpty()) {
-            System.out.println("Пользователей нет");
-        } else {
-            service.findAllUser().forEach(System.out::println); // -> вывод всех пользователей
-        }
+        //var service = context.getBean(UserService.class);
+//        User createUser = createUser(scanner);
+//        service.createUser(createUser); // -> создание пользователя
+//
+//        service.findAllUser().forEach(System.out::println); // -> вывод всех пользователей
+//
+//        User updateUser = updateUser(scanner);
+//        User findUser = service.findUserById(1l); // -> получение пользователя по id
+//        service.updateUserById(findUser.getId(), updateUser); // -> получение пользователя по id
+//        service.findAllUser().forEach(System.out::println); // -> вывод все пользователей
+//
+//        service.deleteUserById(findUser.getId()); // -> удаление всех пользователей
+//
+//        if (service.findAllUser().isEmpty()) {
+//            System.out.println("Пользователей нет");
+//        } else {
+//            service.findAllUser().forEach(System.out::println); // -> вывод всех пользователей
+//        }
     }
 
     private static User updateUser(Scanner scanner) {
